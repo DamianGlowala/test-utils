@@ -1,7 +1,8 @@
 import type { TestHooks } from '../types'
 
 export default async function setupBun(hooks: TestHooks) {
-  const bunTest = await import('bun:test')
+  const specifier = 'bun:test'
+  const bunTest = await import(specifier)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   hooks.ctx.mockFn = bunTest.mock as any
